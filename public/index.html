@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meteomatics Route Planner (BETA)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="map" aria-label="Route map"></div>
+
+<aside id="panel">
+  <div class="grab" id="grab"></div>
+  <header>
+    <div class="brand"><img src="logo.svg" alt="Meteomatics" class="logo"><span id="modeBadge" class="badge" hidden></span></div>
+    <div class="titles">
+      <h1>Route Planner <span class="beta">BETA</span></h1>
+      <p>Developed by JRobinson</p>
+    </div>
+  </header>
+
+  <section class="card inputs">
+    <div class="field"><span class="dot a"></span><input id="from" placeholder="Start" autocomplete="off"><ul class="suggest" id="sugFrom"></ul></div>
+    <div class="field"><span class="dot b"></span><input id="to" placeholder="Destination" autocomplete="off"><ul class="suggest" id="sugTo"></ul></div>
+    <div class="row">
+      <div class="seg" id="departSeg" role="tablist" aria-label="Depart in">
+        <button data-h="0" class="on">Now</button><button data-h="12">+12h</button><button data-h="24">+24h</button><button data-h="48">+48h</button>
+      </div>
+      <select id="vehicle" aria-label="Vehicle"><option value="truck">Truck</option><option value="van">Van / car</option></select>
+    </div>
+    <div class="examples" id="examples"></div>
+    <button id="go" class="primary">Plan route</button>
+    <div id="status" class="status" hidden></div>
+  </section>
+
+  <div id="results" hidden>
+    <section id="routeCards"></section>
+    <section class="card" id="whyCard"></section>
+    <section class="card">
+      <div class="cardhead"><h2>Conditions along route</h2><div class="tabs" id="metricTabs"></div></div>
+      <div class="chartwrap"><canvas id="chart"></canvas><div id="tip" class="tip" hidden></div></div>
+      <div class="legend"><i class="lg clear"></i>Clear<i class="lg watch"></i>Near trigger<i class="lg hit"></i>Triggered<i class="lg wet"></i>Rain/snow</div>
+    </section>
+    <section class="card"><h2>Hazards on this route</h2><ul id="hazards" class="list"></ul></section>
+    <section class="card"><div class="cardhead"><h2>Turn-by-turn directions</h2><span class="m2" id="dirSummary"></span></div><ol id="steps" class="list steps"></ol></section>
+    <section class="card"><div class="cardhead"><h2>NWS watches &amp; warnings</h2></div><ul id="alerts" class="list"></ul></section>
+  </div>
+
+  <section class="card">
+    <button class="disclose" id="trigToggle" aria-expanded="false">Alert triggers <span class="chev">›</span></button>
+    <div id="triggers" hidden>
+      <p class="hint">A point on the route is flagged when <b>any</b> enabled trigger is met (OR). Yellow = within 25% of a threshold.</p>
+      <div id="ruleList"></div>
+      <button id="resetRules" class="ghost">Reset to defaults</button>
+    </div>
+  </section>
+
+  <footer>Weather: Meteomatics <span id="modelName">US1k</span> trajectory · Alerts: NWS · Routing &amp; map: OpenStreetMap, CARTO<br>Meteomatics Route Planner (BETA) — Developed by JRobinson</footer>
+</aside>
+
+<div id="layers" class="layers">
+  <label><input type="checkbox" id="lyPrecip" checked><span class="sw"></span>Precip forecast</label>
+  <div class="vt"><input type="range" id="vt" min="0" max="47" step="1" value="0" aria-label="Forecast time"><div id="vtLabel" class="vtl"></div></div>
+  <label><input type="checkbox" id="lyRadar"><span class="sw"></span>Radar (live now)</label>
+  <label><input type="checkbox" id="lyCloud"><span class="sw"></span>Clouds (IR, live)</label>
+  <label><input type="checkbox" id="lyAlerts" checked><span class="sw"></span>NWS alerts</label>
+  <p class="note" id="liveNote"></p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

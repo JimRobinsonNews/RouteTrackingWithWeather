@@ -1,6 +1,8 @@
 # Meteomatics Route Planner (BETA)
 Developed by JRobinson.
 
+![promo image](/public/brag.jpg)
+
 Route weather planner built on the Meteomatics **trajectory** endpoint (`POST https://wx.meteomatics.com/trajectory-3d/...`) with the US1k model (`mm-us1k`).
 
 ## Run

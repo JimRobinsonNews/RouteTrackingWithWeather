@@ -32,3 +32,9 @@ Without credentials the app runs in clearly-labelled **DEMO DATA** mode (synthet
 - `public/` — web app (Leaflet, vanilla JS)
 - `brag-output/` — 45 s launch video source (Hyperframes composition, plan, brief, share copy). The rendered `brag.mp4` is not committed; re-render with `cd brag-output/composition && npx hyperframes render --output ../brag.mp4`.
 - Deep links for demos/screenshots: `/?ex=0&h=24&vt=6&trig=1&scroll=%23steps`
+
+---
+
+## Contact Jim for upgraded weather
+
+This project uses Meteomatics weather data. If you want upgraded, commercial-grade weather for your own product or operations, reach out to Jim directly: [Jim Robinson on the Meteomatics experts page](https://www.meteomatics.com/en/experts/jim-robinson/?utm_source=github&utm_medium=readme&utm_campaign=routetrackingwithweather&utm_content=contact-jim). On that page, click **Expert Call** to get in touch.
